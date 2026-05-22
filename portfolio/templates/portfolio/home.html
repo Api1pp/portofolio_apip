@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Afif Alim Mufid — Portfolio</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ════════════════════════════
+       CSS VARIABLES
+    ════════════════════════════ */
+    :root {
+      --primary:         #8b6f47;
+      --primary-light:   rgba(139,111,71,.12);
+      --primary-glow:    rgba(139,111,71,.25);
+      --secondary:       #1f2a44;
+      --bg:              #f8f4ed;
+      --bg2:             #f0e9dd;
+      --card-bg:         #ffffff;
+      --text:            #1f2a44;
+      --text-muted:      #6f6b63;
+      --border:          #d8cbb8;
+    }
+
+    /* ════════════════════════════
+       BASE
+    ════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ════════════════════════════
+       NAVBAR
+    ════════════════════════════ */
+    .navbar {
+      background: rgba(248,244,237,.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: .85rem 0;
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--text) !important;
+    }
+    .navbar-brand span { color: var(--primary); }
+    .nav-link {
+      color: var(--secondary) !important;
+      font-size: .875rem; font-weight: 500;
+      padding: .4rem .85rem !important;
+      border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      background: var(--primary-light);
+    }
+    .navbar-toggler { border: 1px solid var(--border); }
+
+    /* ════════════════════════════
+       SECTIONS
+    ════════════════════════════ */
+    section { padding: 100px 0; }
+    .section-tag {
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--primary); margin-bottom: .4rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800; color: var(--secondary);
+      line-height: 1.15; margin-bottom: .5rem;
+    }
+    .section-title span { color: var(--primary); }
+    .section-line {
+      width: 48px; height: 3px;
+      background: var(--primary);
+      border-radius: 2px; margin-bottom: 3rem;
+    }
+
+    /* ════════════════════════════
+       CARDS
+    ════════════════════════════ */
+    .card-warm {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: transform .3s, box-shadow .3s;
+      height: 100%;
+    }
+    .card-warm:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(139,111,71,.12);
+    }
+
+    /* ════════════════════════════
+       BUTTONS
+    ════════════════════════════ */
+    .btn-primary-custom {
+      background: var(--primary); border: none;
+      padding: .78rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: .9rem; color: #fff;
+      text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px var(--primary-glow); color: #fff;
+    }
+    .btn-outline-custom {
+      border: 2px solid var(--secondary); padding: .78rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: .9rem;
+      color: var(--secondary); background: transparent;
+      text-decoration: none; display: inline-block;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-outline-custom:hover {
+      background: var(--secondary); color: #fff; transform: translateY(-3px);
+    }
+
+    /* ════════════════════════════
+       HERO
+    ════════════════════════════ */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 80px;
+      background: radial-gradient(ellipse at 65% 50%, rgba(139,111,71,.1) 0%, transparent 65%);
+    }
+    .hero-label {
+      display: inline-flex; align-items: center;
+      background: var(--primary-light); border: 1px solid var(--border);
+      border-radius: 50px; padding: .3rem 1rem;
+      font-size: .8rem; font-weight: 500; color: var(--primary);
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -.5px;
+      color: var(--secondary); margin-bottom: 1.25rem;
+    }
+    .hero-title .highlight { color: var(--primary); }
+    .hero-subtitle {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 500px; margin-bottom: 2.25rem; line-height: 1.8;
+    }
+    .profile-wrap { position: relative; display: inline-block; }
+    .profile-wrap::before {
+      content: ''; position: absolute; inset: -10px; border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+    }
+    .profile-img {
+      width: 400px; height: 400px; object-fit: cover; border-radius: 50%;
+      border: 4px solid var(--primary);
+      box-shadow: 0 8px 40px rgba(139,111,71,.18);
+      position: relative; z-index: 1;
+    }
+    .profile-placeholder {
+      width: 400px; height: 400px; border-radius: 50%;
+      background: var(--card-bg); border: 4px solid var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; color: var(--primary); position: relative; z-index: 1;
+    }
+
+    /* ════════════════════════════
+       ABOUT
+    ════════════════════════════ */
+    #about { background: var(--bg2); }
+    .about-intro-text { font-size: 1rem; color: var(--text-muted); line-height: 1.9; }
+    .about-intro-text p { margin-bottom: 1rem; }
+    .about-intro-text p:last-child { margin-bottom: 0; }
+    .about-stat {
+      text-align: center; padding: 1.25rem 1rem;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 14px; transition: transform .3s, box-shadow .3s;
+    }
+    .about-stat:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(139,111,71,.1); }
+    .about-stat-number {
+      font-family: 'Playfair Display', serif; font-size: 2rem;
+      font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: .25rem;
+    }
+    .about-stat-label {
+      font-size: .8rem; color: var(--text-muted); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .about-interest-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--primary-light); border: 1px solid rgba(139,111,71,.2);
+      color: var(--primary); font-size: .82rem; font-weight: 500;
+      border-radius: 50px; padding: .35rem .9rem; margin: .2rem;
+    }
+    .about-divider {
+      display: flex; align-items: center; gap: 1rem; margin: 3rem 0 2.5rem;
+    }
+    .about-divider::before, .about-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .about-divider-label {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      font-weight: 700; color: var(--secondary); white-space: nowrap;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .about-divider-label i { color: var(--primary); font-size: .9rem; }
+
+    /* ════════════════════════════
+       TIMELINE (shared)
+    ════════════════════════════ */
+    .timeline { position: relative; padding-left: 2.5rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: .55rem; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(to bottom, var(--primary), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 1.75rem; }
+    .timeline-dot {
+      position: absolute; left: -2.5rem; top: .55rem;
+      width: 12px; height: 12px; background: var(--primary); border-radius: 50%;
+      border: 2px solid var(--bg2); box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .edu-badge {
+      display: inline-block; font-size: .7rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--primary); background: var(--primary-light);
+      border: 1px solid rgba(139,111,71,.2);
+      border-radius: 4px; padding: .15rem .6rem; margin-bottom: .45rem;
+    }
+    .edu-institution {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--secondary); margin-bottom: .15rem;
+    }
+    .edu-meta { font-size: .85rem; color: var(--text-muted); margin-bottom: 0; }
+    .edu-gpa { font-size: .82rem; color: var(--primary); font-weight: 600; }
+
+    /* ════════════════════════════
+       SKILLS
+    ════════════════════════════ */
+    .skill-group-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--text-muted);
+      display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem;
+    }
+    .skill-group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .skill-name {
+      font-weight: 600; font-size: .9rem; color: var(--text);
+      display: flex; align-items: center; gap: .45rem;
+    }
+    .skill-pct { font-size: .82rem; font-weight: 700; color: var(--primary); }
+    .progress {
+      height: 7px; background: rgba(139,111,71,.1);
+      border-radius: 99px; overflow: hidden; margin-top: .5rem;
+    }
+    .progress-bar {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), #c4986a);
+      width: 0; transition: width 1s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ════════════════════════════
+       CAREER PROGRESS
+    ════════════════════════════ */
+    #experience { background: var(--bg2); }
+    .exp-tab-group {
+      display: inline-flex; background: var(--card-bg);
+      border: 1px solid var(--border); border-radius: 50px;
+      padding: .3rem; gap: .25rem; margin-bottom: 2.5rem;
+    }
+    .exp-tab-btn {
+      border: none; background: transparent; border-radius: 50px;
+      padding: .45rem 1.4rem; font-size: .85rem; font-weight: 600;
+      color: var(--text-muted); cursor: pointer;
+      transition: background .25s, color .25s, box-shadow .25s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .exp-tab-btn.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+    .exp-tab-btn:not(.active):hover {
+      background: var(--primary-light); color: var(--primary);
+    }
+    .exp-panel { display: none; }
+    .exp-panel.active { display: block; }
+    .exp-timeline { position: relative; padding-left: 2.5rem; }
+    .exp-timeline::before {
+      content: ''; position: absolute; left: .55rem; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(to bottom, var(--primary), transparent);
+    }
+    .exp-timeline.org-line::before {
+      background: linear-gradient(to bottom, var(--secondary), transparent);
+    }
+    .exp-timeline.org-line .timeline-dot {
+      background: var(--secondary); border-color: var(--bg2);
+      box-shadow: 0 0 0 3px rgba(31,42,68,.12);
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--secondary);
+    }
+    .exp-company { color: var(--primary); font-size: .9rem; font-weight: 500; }
+    .exp-company-org { color: var(--secondary); font-size: .9rem; font-weight: 500; }
+    .exp-period {
+      font-size: .78rem; font-weight: 600; color: var(--primary);
+      background: var(--primary-light); border: 1px solid rgba(139,111,71,.2);
+      border-radius: 50px; padding: .2rem .75rem; white-space: nowrap;
+    }
+    .exp-period-org {
+      font-size: .78rem; font-weight: 600; color: var(--secondary);
+      background: rgba(31,42,68,.08); border: 1px solid rgba(31,42,68,.15);
+      border-radius: 50px; padding: .2rem .75rem; white-space: nowrap;
+    }
+    .exp-desc { font-size: .9rem; color: var(--text-muted); margin-top: .75rem; line-height: 1.75; }
+    .exp-doc-img {
+      width: 25%; height: 200px; object-fit: cover; border-radius: 10px;
+      margin-top: 1rem; border: 1px solid var(--border);
+      cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .exp-doc-img:hover { opacity: .9; transform: scale(1.01); }
+
+    /* ════════════════════════════
+       PROJECTS
+    ════════════════════════════ */
+    .project-thumb {
+      width: 100%; height: 275px; object-fit: cover; border-radius: 10px;
+      margin-bottom: 1rem; cursor: pointer;
+      transition: opacity .2s, transform .2s;
+    }
+    .project-thumb:hover { opacity: .9; transform: scale(1.01); }
+    .project-thumb-placeholder {
+      width: 100%; height: 275px; border-radius: 10px;
+      background: var(--bg2); border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--secondary); margin-bottom: .4rem;
+    }
+    .project-desc { font-size: .875rem; color: var(--text-muted); margin-bottom: .75rem; }
+    .tech-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      color: var(--primary); background: var(--primary-light);
+      border: 1px solid rgba(139,111,71,.2);
+      border-radius: 4px; padding: .15rem .55rem; margin: .15rem .1rem;
+    }
+    .btn-project {
+      font-size: .8rem; font-weight: 600; padding: .4rem 1rem;
+      border-radius: 8px; text-decoration: none;
+      transition: background .2s, color .2s, transform .2s; display: inline-block;
+    }
+    .btn-project-outline {
+      border: 1px solid var(--border); color: var(--text-muted); background: transparent;
+    }
+    .btn-project-outline:hover {
+      border-color: var(--primary); color: var(--primary); background: var(--primary-light);
+    }
+    .btn-project-fill {
+      border: 1px solid var(--primary); color: var(--primary); background: var(--primary-light);
+    }
+    .btn-project-fill:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+
+    /* ════════════════════════════
+       LIGHTBOX
+    ════════════════════════════ */
+    .lightbox-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.85); z-index: 9999;
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-img {
+      max-width: 90vw; max-height: 85vh; border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5); object-fit: contain;
+    }
+    .lightbox-caption {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.7); font-size: .85rem;
+      background: rgba(0,0,0,.4); padding: .4rem 1rem; border-radius: 50px;
+      white-space: nowrap;
+    }
+    .lightbox-close {
+      position: absolute; top: 1.25rem; right: 1.5rem;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,.25); }
+
+    /* ════════════════════════════
+       CONTACT
+    ════════════════════════════ */
+    #contact { background: var(--bg2); }
+    .social-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: var(--text);
+      padding: .9rem 1.2rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-bg);
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .social-link:hover {
+      border-color: var(--primary); transform: translateX(6px);
+      box-shadow: 0 4px 20px var(--primary-light); color: var(--text);
+    }
+    .social-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--primary-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--primary); flex-shrink: 0;
+    }
+    .social-label { font-size: .72rem; color: var(--text-muted); margin-bottom: .1rem; }
+    .social-value { font-weight: 600; font-size: .9rem; margin-bottom: 0; }
+    .form-control {
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: .8rem 1rem;
+      font-size: .9rem; font-family: 'Inter', sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus {
+      background: var(--card-bg); border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139,111,71,.15); color: var(--text); outline: none;
+    }
+    .form-control::placeholder { color: var(--text-muted); }
+    .btn-send {
+      background: var(--primary); border: none; padding: .85rem 2.5rem;
+      border-radius: 50px; font-weight: 600; font-size: .95rem; color: #fff;
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-send:hover { transform: translateY(-3px); box-shadow: 0 10px 28px var(--primary-glow); }
+
+    /* ════════════════════════════
+       ALERT
+    ════════════════════════════ */
+    .alert-ok {
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.22);
+      color: #166534; border-radius: 10px; padding: .9rem 1.2rem;
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: .75rem;
+      font-size: .9rem;
+    }
+
+    /* ════════════════════════════
+       FOOTER
+    ════════════════════════════ */
+    footer {
+      background: var(--secondary); padding: 2rem 0; text-align: center;
+      color: rgba(255,255,255,.5); font-size: .875rem;
+    }
+    footer span { color: #c4986a; font-weight: 600; }
+
+    /* ════════════════════════════
+       RESPONSIVE
+    ════════════════════════════ */
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .profile-img, .profile-placeholder { width: 220px; height: 220px; }
+      .hero-title { letter-spacing: -.3px; }
+      .exp-tab-group { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ LIGHTBOX OVERLAY ════════ -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ════════ NAVBAR ════════ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <span>Afif Alim Mufid</span>
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Teks Hero -->
+        <div class="col-lg-7 order-2 order-lg-1">
+          
+
+          <div class="hero-label">👋 Hello, I'm</div>
+
+          <h1 class="hero-title">
+            <span class="highlight">Afif Alim Mufid</span><br>
+            Network &amp; Cloud Native Enthusiast
+          </h1>
+
+          <!--
+            bio = teks SINGKAT untuk hero (1–2 kalimat)
+            Isi di Admin → Profile → field "Bio"
+          -->
+          <p class="hero-subtitle">
+            Passionate developer crafting elegant digital solutions.
+          </p>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#projects" class="btn-primary-custom">View Projects</a>
+            <a href="#contact"  class="btn-outline-custom">Contact Me</a>
+            
+              <a href="/media/resume/CV_ATS_Afif_Alim_Mufid.pdf" class="btn-outline-custom" download>
+                <i class="fas fa-download me-1"></i> Resume
+              </a>
+            
+          </div>
+        </div>
+
+        <div class="col-lg-5 order-1 order-lg-2 text-center">
+          <div class="profile-wrap d-inline-block">
+    <img src="/media/profile/sokganteng.jpeg"
+     alt="Afif Alim Mufid"
+     class="profile-img"
+     id="profileImg"
+     data-fallback="/media/profile/default.jpeg"/>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ ABOUT ME ════════ -->
+  <section id="about">
+    <div class="container">
+      <p class="section-tag">Description</p>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-line"></div>
+
+      <div class="row g-5 align-items-start mb-2">
+
+        <!-- Deskripsi diri -->
+        <div class="col-lg-7">
+          <div class="about-intro-text">
+            <!--
+              about_text = teks PANJANG untuk About Me
+              Isi di Admin → Profile → field "About text"
+              BERBEDA dari bio yang ada di Hero di atas!
+            -->
+            
+              <p>
+                Hello! I'm a Telecommunications Engineering student with a passion
+                for digital technology, particularly computer networks and cloud-based
+                application development. I believe that good technology isn't just about
+                code that works, but about solutions that make a real difference.
+              </p>
+              <p>
+                I am currently developing my skills in
+                <strong style="color:var(--secondary);">Network Engineering</strong> and
+                <strong style="color:var(--secondary);">Cloud Native Development</strong>,
+                with a focus on scalable and reliable infrastructure. I enjoy collaborating,
+                learning new things, and building meaningful solutions.
+              </p>
+            
+          </div>
+
+          <!-- Interest tags -->
+          <div class="mt-3">
+            <span class="about-interest-tag"><i class="fas fa-network-wired"></i> Networking</span>
+            <span class="about-interest-tag"><i class="fab fa-docker"></i> Docker</span>
+            <span class="about-interest-tag"><i class="fas fa-cloud"></i> Cloud Native</span>
+            <span class="about-interest-tag"><i class="fas fa-code"></i> Web Development</span>
+            <span class="about-interest-tag"><i class="fas fa-server"></i> Linux</span>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="about-stat-number">3+</div>
+                <div class="about-stat-label">Educations</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="about-stat-number">2+</div>
+                <div class="about-stat-label">Projects Completed</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="about-stat-number">8+</div>
+                <div class="about-stat-label">Experience</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="about-stat-number">7+</div>
+                <div class="about-stat-label">Skills</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Divider Education -->
+      <div class="about-divider">
+        <div class="about-divider-label">
+          <i class="fas fa-graduation-cap"></i> Education Background
+        </div>
+      </div>
+
+      <!-- Education Timeline -->
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="timeline">
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                  <div>
+                    <span class="edu-badge">S1</span>
+                    <p class="edu-institution">Telkom University</p>
+                    <p class="edu-meta">Undergraduate Telecommunication Engineering</p>
+                  </div>
+                  <div class="text-end">
+                    <p class="edu-meta">
+                      2024 —
+                      2028
+                    </p>
+                    <p class="edu-gpa">GPA 3,52</p>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                  <div>
+                    <span class="edu-badge">SMA/SMK</span>
+                    <p class="edu-institution">Tenggarong 1st State Senior High School</p>
+                    <p class="edu-meta">Mathematics and Science</p>
+                  </div>
+                  <div class="text-end">
+                    <p class="edu-meta">
+                      2020 —
+                      2023
+                    </p>
+                    <p class="edu-gpa">GPA 88,87</p>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                  <div>
+                    <span class="edu-badge">SMP</span>
+                    <p class="edu-institution">Tenggarong 2nd State Junior High School</p>
+                    
+                  </div>
+                  <div class="text-end">
+                    <p class="edu-meta">
+                      2017 —
+                      2020
+                    </p>
+                    <p class="edu-gpa">GPA 87,93</p>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ SKILLS ════════ -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-tag">What Can I Do?</p>
+      <h2 class="section-title">My <span>Skills</span></h2>
+      <div class="section-line"></div>
+
+      
+      
+      <div class="mb-5">
+        <p class="skill-group-label">Framework / Library</p>
+        <div class="row g-3">
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Django
+                </span>
+                <span class="skill-pct">83%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="83"></div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="mb-5">
+        <p class="skill-group-label">Programming Language</p>
+        <div class="row g-3">
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Python
+                </span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="82"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  C
+                </span>
+                <span class="skill-pct">80%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="80"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Basic Front-End (HTML, CSS, JavaScript)
+                </span>
+                <span class="skill-pct">81%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="81"></div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="mb-5">
+        <p class="skill-group-label">Tools &amp; DevOps</p>
+        <div class="row g-3">
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Linux
+                </span>
+                <span class="skill-pct">86%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="86"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Docker
+                </span>
+                <span class="skill-pct">83%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="83"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="card-warm">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="skill-name">
+                  
+                  Git &amp; Github
+                </span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-width="82"></div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ════════ CAREER PROGRESS ════════ -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-tag">Career Progress</p>
+      <h2 class="section-title">Work <span>Experience</span></h2>
+      <div class="section-line"></div>
+
+      <div class="exp-tab-group">
+        <button class="exp-tab-btn active" data-tab="work">
+          <i class="fas fa-briefcase"></i> Experience
+        </button>
+        <button class="exp-tab-btn" data-tab="org">
+          <i class="fas fa-users"></i> Organization
+        </button>
+      </div>
+
+      <!-- Panel: Work -->
+      <div class="exp-panel active" id="panel-work">
+        <div class="exp-timeline">
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Teaching Commitee</p>
+                    <p class="exp-company">Learnergy X Teach &amp; Reach 2026 by SRE Telkom University</p>
+                  </div>
+                  <span class="exp-period">
+                    Feb 2026 —
+                    Present
+                  </span>
+                </div>
+                <p class="exp-desc">Responsible for designing and writing materials related to the introduction and application of renewable energy, revising modules that include references to renewable energy, and serving as an instructor who shares knowledge related to renewable energy.</p>
+                
+                  <img src="/media/experience/learn1.jpeg"
+                       alt="Dokumentasi Teaching Commitee"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Teaching Commitee — Learnergy X Teach &amp; Reach 2026 by SRE Telkom University"/>
+                
+              </div>
+            </div>
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Participant</p>
+                    <p class="exp-company">Django Framework Learning - NetDev 2026</p>
+                  </div>
+                  <span class="exp-period">
+                    Feb 2026 —
+                    Feb 2026
+                  </span>
+                </div>
+                <p class="exp-desc">From using frameworks based on programming languages to building an application from scratch, website and application development has become a commonly debated topic in our day and age. Based on the Python programming language, Django is one of the most widely used frameworks for creating websites and apps. I currently have the chance to learn how to use Django to create and develop websites. Using Udemy as a learning platform, this has been an experience that broadened my knowledge and understanding how the digital era is working.</p>
+                
+              </div>
+            </div>
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Participant</p>
+                    <p class="exp-company">Docker Fundamental Learning - NetDev 2026</p>
+                  </div>
+                  <span class="exp-period">
+                    Jan 2026 —
+                    Feb 2026
+                  </span>
+                </div>
+                <p class="exp-desc">I am very grateful to have been given the opportunity to participate in the NetDev 2025 guided learning session. Here, I learned about Docker Fundamentals using the Akademi Digital Nusantara (ADINUSA) platform. There are 13 modules, from an introduction to Docker, to Docker Handling and Managing. It is equipped with quizzes and exciting challenges that provide a great learning experience.</p>
+                
+                  <img src="/media/experience/docker_dockir.jpg"
+                       alt="Dokumentasi Participant"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Participant — Docker Fundamental Learning - NetDev 2026"/>
+                
+              </div>
+            </div>
+            
+          
+            
+          
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Liaison Officer - Public Relations</p>
+                    <p class="exp-company">Gathering &amp; Arak - Arakan (Gathrak) 2025</p>
+                  </div>
+                  <span class="exp-period">
+                    Nov 2025 —
+                    Des 2025
+                  </span>
+                </div>
+                <p class="exp-desc">Appointed as a Liaison Officer (LO) to guide and coordinate the group of new students. Manage two-way communication between the organizing committee and participants, and resolve technical and non-technical issues during the event and Actively promote the event and build networks across different cohorts to support the integration of new students.</p>
+                
+                  <img src="/media/experience/Photo_2.JPG"
+                       alt="Dokumentasi Liaison Officer - Public Relations"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Liaison Officer - Public Relations — Gathering &amp; Arak - Arakan (Gathrak) 2025"/>
+                
+              </div>
+            </div>
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Participant</p>
+                    <p class="exp-company">NetSchool 2025 by Adaptive Network Laboratory</p>
+                  </div>
+                  <span class="exp-period">
+                    Okt 2025 —
+                    Des 2025
+                  </span>
+                </div>
+                <p class="exp-desc">NetSchool 2025 is a study group event held by the Adaptive Network Laboratory in the form of academic activities such as courses in the following fields:
+
+1. Advanced Networking for SDN
+2. Linux Administration for Kubernetes
+3. Python Programming for Machine Learning</p>
+                
+                  <img src="/media/experience/netskul.jpg"
+                       alt="Dokumentasi Participant"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Participant — NetSchool 2025 by Adaptive Network Laboratory"/>
+                
+              </div>
+            </div>
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Participant</p>
+                    <p class="exp-company">Digital Learning 2025 by MBC Laboratory</p>
+                  </div>
+                  <span class="exp-period">
+                    Apr 2025 —
+                    Mei 2025
+                  </span>
+                </div>
+                <p class="exp-desc">Digital Learning 2025 is a study group event organized by the MBC Laboratory, aimed at providing training on topics related to multimedia applications, big data, and cybersecurity.</p>
+                
+                  <img src="/media/experience/digilearn_25.jpg"
+                       alt="Dokumentasi Participant"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Participant — Digital Learning 2025 by MBC Laboratory"/>
+                
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+
+      <!-- Panel: Organization -->
+      <div class="exp-panel" id="panel-org">
+        <div class="exp-timeline org-line">
+          
+            
+          
+            
+          
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Internal Academic Staff</p>
+                    <p class="exp-company-org">Society of Renewable Energy - SB Telkom University</p>
+                  </div>
+                  <span class="exp-period-org">
+                    Des 2025 —
+                    Present
+                  </span>
+                </div>
+                <p class="exp-desc">Serving as an academic staff member responsible for providing education, knowledge, and new insights regarding the urgency and importance of protecting the global environment through the use of renewable energy</p>
+                
+                  <img src="/media/experience/cuted.JPG"
+                       alt="Dokumentasi Internal Academic Staff"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Internal Academic Staff — Society of Renewable Energy - SB Telkom University"/>
+                
+              </div>
+            </div>
+            
+          
+            
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="card-warm">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <p class="exp-role">Junior Staff - Department of Professions</p>
+                    <p class="exp-company-org">Telecommunications Engineering Student Association</p>
+                  </div>
+                  <span class="exp-period-org">
+                    Nov 2025 —
+                    Jan 2026
+                  </span>
+                </div>
+                <p class="exp-desc">Serves as an intern who assists in implementing the programs of the professional department, which provides a platform for undergraduate students in Telecommunications Engineering to explore their interests in the field of ICT (Information and Communication Technology).</p>
+                
+                  <img src="/media/experience/keprof25.jpg"
+                       alt="Dokumentasi Junior Staff - Department of Professions"
+                       class="exp-doc-img lightbox-trigger"
+                       data-caption="Junior Staff - Department of Professions — Telecommunications Engineering Student Association"/>
+                
+              </div>
+            </div>
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ PROJECTS ════════ -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-tag">Portofolio</p>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <div class="section-line"></div>
+
+      <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-4">
+          <div class="card-warm d-flex flex-column">
+            
+              <img src="/media/projects/itulah.png"
+                   alt="Technical Test MBC Laboratory 2025"
+                   class="project-thumb lightbox-trigger"
+                   data-caption="Technical Test MBC Laboratory 2025"/>
+            
+            <p class="project-title">Technical Test MBC Laboratory 2025</p>
+            <p class="project-desc">Creating a website to introduce the MBC Laboratory as part of an assignment required for the MBC Laboratory Research Assistant Recruitment process.</p>
+            <div class="mb-3">
+              <span class="tech-tag">HTML, CSS, JavaScript, NodeJS</span>
+            </div>
+            <div class="d-flex gap-2 mt-auto">
+              
+                <a href="https://github.com/Api1pp/MBC-Technical-Test-2025-1-" target="_blank"
+                   class="btn-project btn-project-outline">
+                  <i class="fab fa-github me-1"></i>Code
+                </a>
+              
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+          <div class="card-warm d-flex flex-column">
+            
+              <img src="/media/projects/kumpulmekdi.jpeg"
+                   alt="Final Project #4 | NetDev 2026"
+                   class="project-thumb lightbox-trigger"
+                   data-caption="Final Project #4 | NetDev 2026"/>
+            
+            <p class="project-title">Final Project #4 | NetDev 2026</p>
+            <p class="project-desc">Designing and implementing a Software-Defined Networking (SDN)-based network infrastructure using the Ryu Controller, Open vSwitch (OVS), and Mininet in a Linux virtualization environment. This project focuses on implementing modern networking concepts such as Layer 2/Layer 3 switching, dynamic flow management, backup link failover, and network slicing, with real-time monitoring using Grafana and Prometheus.</p>
+            <div class="mb-3">
+              <span class="tech-tag">Ubuntu, Ryu, OpenvSwitch, Mininet, Grafana, Prometheus</span>
+            </div>
+            <div class="d-flex gap-2 mt-auto">
+              
+                <a href="https://github.com/Symbionss/Final-Project-Adaptive" target="_blank"
+                   class="btn-project btn-project-outline">
+                  <i class="fab fa-github me-1"></i>Code
+                </a>
+              
+              
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CONTACT ════════ -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-tag">Contact</p>
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="section-line"></div>
+
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem;">
+            Don't hesitate to reach out through the platforms below or send a direct message.
+          </p>
+          
+          <div class="d-flex flex-column gap-3">
+            
+            <a href="https://www.instagram.com/apii1pp/@apii1pp" target="_blank" class="social-link">
+              <div class="social-icon"><i class="fab fa-instagram"></i></div>
+              <div>
+                <p class="social-label">Instagram</p>
+                <p class="social-value">@apii1pp</p>
+              </div>
+            </a>
+            
+            
+            <a href="https://www.linkedin.com/in/afif-alim-mufid-b63179354" target="_blank" class="social-link">
+              <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+              <div>
+                <p class="social-label">LinkedIn</p>
+                <p class="social-value">Afif Alim Mufid</p>
+              </div>
+            </a>
+            
+            
+            <a href="https://github.com/Api1pp" target="_blank" class="social-link">
+              <div class="social-icon"><i class="fab fa-github"></i></div>
+              <div>
+                <p class="social-label">GitHub</p>
+                <p class="social-value">api1pp</p>
+              </div>
+            </a>
+            
+            
+            <a href="mailto:alimufid05@gmail.com" class="social-link">
+              <div class="social-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <p class="social-label">Email</p>
+                <p class="social-value">alimufid05@gmail.com</p>
+              </div>
+            </a>
+            
+          </div>
+          
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card-warm">
+            <h5 style="font-family:'Playfair Display',serif;font-weight:700;
+                       color:var(--secondary);margin-bottom:1.5rem;">
+              Send Message
+            </h5>
+            <form method="POST" action="/#contact">
+              <input type="hidden" name="csrfmiddlewaretoken" value="PA3NfTKANZI0Ng5X2ulx2iqLVXxAmrOXnNr7pyyOEz897tQiWNPlCK13jVpgFO4H">
+              <div class="row g-3">
+                <div class="col-md-6"><input type="text" name="name" class="form-control" placeholder="Nama Kamu" maxlength="100" required id="id_name"></div>
+                <div class="col-md-6"><input type="email" name="email" class="form-control" placeholder="Email Kamu" maxlength="254" required id="id_email"></div>
+                <div class="col-12"><input type="text" name="subject" class="form-control" placeholder="Subjek" maxlength="200" required id="id_subject"></div>
+                <div class="col-12"><textarea name="message" cols="40" rows="5" class="form-control" placeholder="Pesan kamu..." required id="id_message">
+</textarea></div>
+                <div class="col-12 pt-1">
+                  <button type="submit" class="btn-send">
+                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <p>
+      © 2026 <span>Afif Alim Mufid</span>
+      &nbsp;·&nbsp; Built with ❤️ using Django & Bootstrap to Fulfill the Assessment
+      as On-Boarding Research Assistant at Adaptive Networks Lab, Telkom University.
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      /* ──────────────────────────────────────────
+         Fallback foto profile:
+         Jika static file tidak ditemukan (onerror),
+         coba pakai foto dari media (Django Admin).
+         Jika keduanya gagal, tampilkan placeholder.
+      ────────────────────────────────────────── */
+      var profileImg = document.getElementById('profileImg');
+      if (profileImg) {
+        profileImg.addEventListener('error', function () {
+          /* Ganti dengan placeholder icon jika semua gagal */
+          var wrap = profileImg.parentElement;
+          profileImg.remove();
+          var ph = document.createElement('div');
+          ph.className = 'profile-placeholder mx-auto';
+          ph.innerHTML = '<i class="fas fa-user"></i>';
+          wrap.appendChild(ph);
+        });
+      }
+
+      /* ── Progress bar width via data-width ── */
+      document.querySelectorAll('.progress-bar[data-width]').forEach(function (bar) {
+        var val = parseInt(bar.getAttribute('data-width'), 10);
+        if (!isNaN(val)) {
+          setTimeout(function () { bar.style.width = val + '%'; }, 300);
+        }
+      });
+
+      /* ── Experience Tab Toggle ── */
+      var tabBtns   = document.querySelectorAll('.exp-tab-btn');
+      var tabPanels = document.querySelectorAll('.exp-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          tabPanels.forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById('panel-' + target).classList.add('active');
+        });
+      });
+
+      /* ── Lightbox ── */
+      var overlay = document.getElementById('lightbox');
+      var lbImg   = document.getElementById('lightboxImg');
+      var lbCap   = document.getElementById('lightboxCaption');
+      var lbClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
+        img.addEventListener('click', function () {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = img.getAttribute('data-caption') || '';
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        lbImg.src = '';
+      }
+      lbClose.addEventListener('click', closeLightbox);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* ── Active nav highlight saat scroll ── */
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-link');
+      window.addEventListener('scroll', function () {
+        var scrollY = window.scrollY + 120;
+        sections.forEach(function (sec) {
+          if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+            navLinks.forEach(function (a) { a.classList.remove('active'); });
+            var active = document.querySelector('.nav-link[href="#' + sec.id + '"]');
+            if (active) active.classList.add('active');
+          }
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
